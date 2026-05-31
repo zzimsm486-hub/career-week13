@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>민간기업 취업 전략 · 실습</title>
+<style>
+  :root{
+    --navy:#1B2D6B; --navy2:#16235a; --teal:#0E7C66; --amber:#B45309; --blue:#2E86C1; --purple:#6D28D9;
+    --ink:#1E293B; --muted:#64748B; --line:#E2E8F0; --card:#F4F6FB;
+    --good:#1E8449; --bad:#C0392B; --paper:#FBFCFE;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:
+      radial-gradient(1200px 400px at 50% -120px, #283c86 0%, transparent 60%),
+      linear-gradient(180deg,#1B2D6B 0%, #16235a 250px, #eef1f7 250px, #eef1f7 100%);
+    min-height:100vh; color:var(--ink);
+    font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Pretendard",sans-serif;
+    line-height:1.6; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:26px 18px 80px;}
+  header{color:#fff; text-align:center; padding:12px 0 18px;}
+  .eyebrow{font-size:13px; letter-spacing:.22em; color:#F5A623; font-weight:700;}
+  h1{margin:8px 0 6px; font-size:25px; font-weight:800; letter-spacing:-.5px;}
+  .sub{font-size:14px; color:#c9d2ec;}
+
+  .tabs{display:flex; gap:8px; max-width:820px; margin:0 auto 16px; padding:0 2px;}
+  .tabs button{flex:1; border:none; border-radius:12px 12px 0 0; padding:14px 10px; cursor:pointer;
+    font-family:inherit; font-size:15px; font-weight:800; color:#9fb0e0; background:rgba(255,255,255,.10);
+    transition:.15s; border-bottom:3px solid transparent;}
+  .tabs button .n{display:block; font-size:11px; font-weight:700; letter-spacing:.1em; opacity:.85;}
+  .tabs button.on{background:#fff; color:var(--navy); border-bottom:3px solid #F5A623;}
+
+  .card{background:#fff; border:1px solid var(--line); border-radius:16px;
+    box-shadow:0 10px 30px rgba(18,30,80,.10); padding:22px 20px; margin-bottom:18px;}
+  .card h2{margin:0 0 4px; font-size:18px; color:var(--navy); font-weight:800;}
+  .card .hint{font-size:13px; color:var(--muted); margin:0 0 16px;}
+  .field{margin-bottom:13px;}
+  .field label{display:block; font-size:13.5px; font-weight:700; color:var(--navy); margin-bottom:5px;}
+  .field .ex{font-size:12px; color:var(--muted); font-weight:400;}
+  input[type=text], textarea{
+    width:100%; border:1.5px solid var(--line); border-radius:10px; padding:11px 13px;
+    font-size:15px; font-family:inherit; color:var(--ink); background:var(--paper); resize:vertical;}
+  input:focus, textarea:focus{outline:none; border-color:var(--navy); background:#fff;}
+  textarea{min-height:50px;}
+  .btn{display:block; width:100%; border:none; border-radius:12px; padding:15px;
+    font-size:16px; font-weight:800; font-family:inherit; cursor:pointer; transition:.15s;}
+  .btn-go{background:var(--navy); color:#fff;} .btn-go:hover{background:#11204f;}
+  .btn-ghost{background:#fff; color:var(--navy); border:1.5px solid var(--navy); margin-top:10px;}
+  .btn-ghost:hover{background:#f3f5fc;}
+  .copied{text-align:center; font-size:13px; color:var(--good); font-weight:700; height:18px; margin-top:6px;}
+  .pane{display:none;} .pane.on{display:block;}
+  .ph{color:var(--bad); font-weight:700;}
+
+  /* ===== 탭1: 서사 연결기 ===== */
+  .expRow{display:flex; gap:8px; align-items:center; margin-bottom:9px;}
+  .expRow .num{flex:0 0 26px; height:26px; border-radius:50%; background:var(--navy); color:#fff;
+    font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:center;}
+  .expRow input{flex:1;}
+  .addhint{font-size:12px; color:var(--muted); margin:2px 0 14px;}
+  #narrResult{display:none;}
+  .compare{display:flex; gap:14px; flex-wrap:wrap;}
+  .col{flex:1; min-width:240px; border-radius:12px; padding:16px; border:1px solid var(--line);}
+  .col.bad{background:#FDECEA; border-color:#F5C6C0;}
+  .col.good{background:#E9F7EF; border-color:#BFE3CD;}
+  .col .ctitle{font-size:14px; font-weight:800; margin-bottom:10px;}
+  .col.bad .ctitle{color:var(--bad);} .col.good .ctitle{color:var(--good);}
+  .listflat{font-size:14.5px; color:var(--ink); line-height:1.7; word-break:keep-all;}
+  .narr{font-size:14.5px; color:var(--ink); line-height:1.85; word-break:keep-all;}
+  .narr .lk{color:var(--good); font-weight:700;}
+  .col .verdict{margin-top:12px; font-size:12.5px; padding-top:10px; border-top:1px dashed rgba(0,0,0,.12);}
+  .col.bad .verdict{color:#8a3328;} .col.good .verdict{color:#1d6b43;}
+  .linkbox{margin-top:16px; background:#FFF6E8; border:1px solid #F5D9A6; border-left:5px solid var(--amber);
+    border-radius:10px; padding:13px 15px;}
+  .linkbox h3{margin:0 0 8px; font-size:14px; color:var(--amber);}
+  .linkbox .lrow{display:flex; gap:8px; align-items:center; margin-bottom:8px; font-size:13.5px;}
+  .linkbox .lrow span{flex:0 0 auto; color:var(--muted); font-weight:700;}
+  .linkbox input{flex:1; background:#fff;}
+  .linkbox p{margin:4px 0 0; font-size:12.5px; color:#7a4a08;}
+
+  /* ===== 탭2: 면접 ===== */
+  .qbox{background:linear-gradient(135deg,#1B2D6B,#2b3f86); color:#fff; border-radius:14px;
+    padding:16px 16px; margin-bottom:6px;}
+  .qbox .who{font-size:12px; letter-spacing:.1em; color:#F5A623; font-weight:800; margin-bottom:4px;}
+  .qbox .q{font-size:17px; font-weight:700; line-height:1.5; word-break:keep-all;}
+  .seg{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 4px;}
+  .seg button{flex:1; min-width:88px; border:1.5px solid var(--line); background:#fff; color:var(--muted);
+    border-radius:9px; padding:8px 6px; font-size:12.5px; font-weight:700; font-family:inherit; cursor:pointer;}
+  .seg button.on{background:var(--navy); color:#fff; border-color:var(--navy);}
+  .step{margin-bottom:15px; border-left:4px solid var(--line); padding-left:14px;}
+  .step.s1{border-color:var(--blue);} .step.s2{border-color:var(--amber);} .step.s3{border-color:var(--good);}
+  .step .lab{font-size:14px; font-weight:800; margin-bottom:3px;}
+  .step.s1 .lab{color:var(--blue);} .step.s2 .lab{color:var(--amber);} .step.s3 .lab{color:var(--good);}
+  .step .role{font-size:12.5px; color:var(--muted); margin-bottom:7px;}
+  .key{background:#FFF6E8; border:1px solid #F5D9A6; border-left:5px solid var(--amber);
+    border-radius:10px; padding:11px 14px; font-size:13px; color:#7a4a08; margin:2px 0 16px;}
+  .key b{color:var(--amber);}
+  #ivResult{display:none;}
+  .answer{background:var(--card); border:1px solid var(--line); border-left:5px solid var(--good);
+    border-radius:12px; padding:18px; font-size:16px; line-height:1.85; color:var(--ink); word-break:keep-all;}
+  .answer .seg-s1{color:var(--blue); font-weight:600;}
+  .answer .seg-s2{color:var(--amber); font-weight:600;}
+  .answer .seg-s3{color:var(--good); font-weight:600;}
+  .checklist{margin-top:18px;}
+  .checklist h3{font-size:15px; color:var(--navy); margin:0 0 10px;}
+  .chk{display:flex; gap:10px; align-items:flex-start; padding:9px 12px; border-radius:10px;
+    margin-bottom:8px; font-size:14px; background:var(--card);}
+  .chk .mark{font-weight:900; font-size:15px; flex-shrink:0; width:18px; text-align:center;}
+  .chk.ok{background:#E9F7EF;} .chk.ok .mark{color:var(--good);}
+  .chk.no{background:#FDECEA;} .chk.no .mark{color:var(--bad);}
+  .chk .txt b{color:var(--navy);}
+  .chk .tip{display:block; font-size:12.5px; color:var(--muted); margin-top:2px;}
+  .score{text-align:center; font-size:14px; font-weight:700; color:var(--muted); margin:14px 0 2px;}
+  .score b{font-size:22px; color:var(--navy);}
+  footer{text-align:center; font-size:12px; color:#94a3b8; margin-top:24px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">민간기업 취업 전략 · 실습</div>
+    <h1>취업 전략 실습실</h1>
+    <div class="sub">탭을 눌러 두 가지 실습을 진행하세요</div>
+  </header>
+
+  <div class="tabs">
+    <button id="tab1" class="on" onclick="showTab(1)"><span class="n">PART 3 · 슬라이드 16</span>① 서사 연결기</button>
+    <button id="tab2" onclick="showTab(2)"><span class="n">PART 3 · 슬라이드 23</span>② 면접 3단답변</button>
+  </div>
+
+  <!-- ===================== 탭 1 : 서사 연결기 ===================== -->
+  <div class="pane on" id="pane1">
+    <div class="card">
+      <h2>내 경험, '나열'인가 '서사'인가?</h2>
+      <p class="hint">경험을 2~4개 적어보세요(인턴·프로젝트·동아리·공모전·아르바이트 등). 그냥 나열했을 때와, 하나의 이야기로 연결했을 때가 어떻게 다른지 바로 보여드립니다.</p>
+
+      <div class="field"><label>내 경험 (가능하면 시간순으로)</label></div>
+      <div class="expRow"><div class="num">1</div><input type="text" id="e1" placeholder="예: 박막 증착 연구"></div>
+      <div class="expRow"><div class="num">2</div><input type="text" id="e2" placeholder="예: 공정 변수 분석 프로젝트"></div>
+      <div class="expRow"><div class="num">3</div><input type="text" id="e3" placeholder="예: 반도체 공정 인턴"></div>
+      <div class="expRow"><div class="num">4</div><input type="text" id="e4" placeholder="예: 배터리 소재 분석 (선택)"></div>
+      <div class="addhint">최소 2개만 채워도 됩니다. 비워둔 칸은 무시됩니다.</div>
+
+      <button class="btn btn-go" onclick="narr()">나열 vs 서사 비교하기 →</button>
+    </div>
+
+    <div class="card" id="narrResult">
+      <h2>같은 경험, 이렇게 달라집니다</h2>
+      <div class="compare">
+        <div class="col bad">
+          <div class="ctitle">✕ 이력 나열형 (탈락)</div>
+          <div class="listflat" id="flatOut"></div>
+          <div class="verdict">면접관: "이것저것 했는데… 왜 따로따로지? 방향이 안 보이네."</div>
+        </div>
+        <div class="col good">
+          <div class="ctitle">◯ 서사 연결형 (합격)</div>
+          <div class="narr" id="narrOut"></div>
+          <div class="verdict">면접관: "아, 한 방향으로 깊어졌구나. 일관성이 있네."</div>
+        </div>
+      </div>
+
+      <div class="linkbox">
+        <h3>★ 진짜 서사로 만들기 — '연결 고리'를 직접 채워보세요</h3>
+        <div class="lrow"><span>경험①→②</span><input type="text" id="l1" placeholder="왜 다음으로 갔나? 예: ~에 관심이 생겨서"></div>
+        <div class="lrow"><span>경험②→③</span><input type="text" id="l2" placeholder="예: ~을 더 깊이 해보고 싶어서"></div>
+        <div class="lrow"><span>경험③→④</span><input type="text" id="l3" placeholder="예: ~로 전문성을 넓히려고 (선택)"></div>
+        <p>연결 고리를 넣고 아래 버튼을 다시 누르면, 내 연결어로 완성된 서사가 만들어집니다.</p>
+      </div>
+      <button class="btn btn-go" onclick="narr()" style="margin-top:14px;">연결 고리 반영해 다시 만들기 ↻</button>
+      <div class="copied" id="nCopied"></div>
+      <button class="btn btn-ghost" onclick="copyNarr()">서사 문장 복사하기</button>
+      <button class="btn btn-ghost" onclick="resetNarr()">처음부터 다시</button>
+    </div>
+  </div>
+
+  <!-- ===================== 탭 2 : 면접 3단답변 ===================== -->
+  <div class="pane" id="pane2">
+    <div class="card">
+      <h2>면접 송곳질문 대응 — 3단 답변</h2>
+      <p class="hint">"그거 AI가 다 한 거 아닌가요?" 류의 질문에 3단 구조로 답해 보세요. 질문을 골라 시작합니다.</p>
+      <div class="qbox">
+        <div class="who">면접관</div>
+        <div class="q" id="qText">"프로젝트에서 AI 비중이 커 보이는데, 지원자 본인의 핵심 기여는 무엇인가요?"</div>
+      </div>
+      <div class="seg" id="qPick"></div>
+      <p class="hint" style="margin-top:16px;">아래 <b>3단 구조</b>로 답을 채워보세요. 인정부터 하고, 곧바로 내 판단을 강조한 뒤, 차별화로 마무리합니다.</p>
+      <div class="step s1">
+        <div class="lab">① 인정 · 역할 구분</div>
+        <div class="role">AI가 줄여준 것을 솔직히 인정 (방어적으로 부정하지 않기)</div>
+        <textarea id="s1" placeholder="예: AI가 반복 데이터 분류와 초안 작성 시간을 줄여준 것은 사실입니다"></textarea>
+      </div>
+      <div class="step s2">
+        <div class="lab">② 인간 판단 강조 ★</div>
+        <div class="role">AI의 한계(오류·맥락)를 짚고, 내가 검증·수정한 행동을 구체적으로 (합격을 가르는 핵심)</div>
+        <textarea id="s2" placeholder="예: 다만 AI는 맥락을 놓치거나 오류가 있어, 결과의 약 30%를 직접 재검수해 정합성을 높였습니다"></textarea>
+      </div>
+      <div class="step s3">
+        <div class="lab">③ 구체적 차별화</div>
+        <div class="role">AI의 일반 답과 다르게, 내 기준(KPI·전공 지식)으로 재설계한 부분 + 최종 책임</div>
+        <textarea id="s3" placeholder="예: AI는 일반적인 패턴을 제안했지만, 저는 우리 팀 목표에 맞춰 재설계했고 최종 품질의 책임은 제가 졌습니다"></textarea>
+      </div>
+      <div class="key"><b>★ 핵심 원리:</b> 면접관은 깎으려는 게 아니라 <b>'검증 책임'과 '판단 기준'</b>이 있는지 확인하는 겁니다. 도구는 AI, 판단·책임은 나.</div>
+      <button class="btn btn-go" onclick="genIv()">답변 완성하기 →</button>
+    </div>
+
+    <div class="card" id="ivResult">
+      <h2>완성된 답변</h2>
+      <p class="hint">실제로 말하듯 소리 내어 읽어보세요. 빨간 부분은 비어 있는 단계예요.</p>
+      <div class="answer" id="answer"></div>
+      <div class="copied" id="ivCopied"></div>
+      <button class="btn btn-ghost" onclick="copyIv()">답변 복사하기</button>
+      <div class="checklist">
+        <h3>답변 자가점검</h3>
+        <div id="checks"></div>
+        <div class="score" id="score"></div>
+      </div>
+      <button class="btn btn-ghost" onclick="resetIv()">다시 작성하기</button>
+    </div>
+  </div>
+
+  <footer>민간기업 취업 전략 13주차 · 실습 도구 · AI 분석 없이 기기 안에서만 동작합니다</footer>
+</div>
+
+<script>
+  function val(id){ return (document.getElementById(id).value||"").trim(); }
+  function ph(t){ return '<span class="ph">['+t+']</span>'; }
+  function escapeHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function copyText(txt, doneEl, failMsg){
+    function ok(){ doneEl.textContent="✓ 복사되었습니다"; setTimeout(function(){doneEl.textContent="";},1800); }
+    function fb(){ var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta);
+      ta.select(); try{document.execCommand('copy'); ok();}catch(e){doneEl.textContent=failMsg;} document.body.removeChild(ta); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(ok, fb); } else { fb(); }
+  }
+  function showTab(n){
+    document.getElementById('tab1').classList.toggle('on', n===1);
+    document.getElementById('tab2').classList.toggle('on', n===2);
+    document.getElementById('pane1').classList.toggle('on', n===1);
+    document.getElementById('pane2').classList.toggle('on', n===2);
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  /* ---------- 탭1: 서사 연결기 ---------- */
+  function hasJong(s){ s=s.replace(/[\s'"”’\]\)]+$/,''); var c=s.charCodeAt(s.length-1);
+    if(isNaN(c)||c<0xAC00||c>0xD7A3) return null; return (c-0xAC00)%28; }
+  function roTail(s){ var j=hasJong(s); if(j===null) return "로 이어졌습니다."; return (j>0 && j!==8 ? "으로":"로")+" 이어졌습니다."; }
+  function getExps(){ return ['e1','e2','e3','e4'].map(val).filter(function(x){return x.length>0;}); }
+  var lastNarrText="";
+  function narr(){
+    var exps=getExps();
+    if(exps.length<2){ alert("경험을 2개 이상 입력해 주세요."); return; }
+    // 나열형
+    document.getElementById('flatOut').innerHTML = exps.map(escapeHtml).join(", ") + ".";
+    // 서사형: 연결어 사용 (없으면 기본 연결어 + 빨간 안내)
+    var links=[val('l1'), val('l2'), val('l3')];
+    var defaults=["그 과정에서 관심이 생겨", "더 깊이 파고들고 싶어", "전문성을 넓히려고"];
+    var parts=[]; var plain=[];
+    for(var i=0;i<exps.length;i++){
+      if(i===0){ parts.push(escapeHtml(exps[i])); plain.push(exps[i]); }
+      else {
+        var lk=links[i-1];
+        var lkText = lk ? lk : defaults[i-1];
+        parts.push('<span class="lk">'+escapeHtml(lkText)+'</span> '+escapeHtml(exps[i]) + (lk?'':' <span class="ph">(연결어 직접 입력 권장)</span>'));
+        plain.push(lkText+" "+exps[i]);
+      }
+    }
+    var tail = roTail(exps[exps.length-1]);
+    var narrHtml = parts.join(",<br>") + tail;
+    document.getElementById('narrOut').innerHTML = narrHtml;
+    lastNarrText = plain.join(", ") + tail;
+    document.getElementById('narrResult').style.display='block';
+    document.getElementById('narrResult').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  function copyNarr(){ copyText(lastNarrText, document.getElementById('nCopied'), "문장을 길게 눌러 복사하세요"); }
+  function resetNarr(){
+    ['e1','e2','e3','e4','l1','l2','l3'].forEach(function(id){document.getElementById(id).value="";});
+    document.getElementById('narrResult').style.display='none';
+    document.getElementById('pane1').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  /* ---------- 탭2: 면접 3단답변 ---------- */
+  var QUESTIONS=[
+    "프로젝트에서 AI 비중이 커 보이는데, 지원자 본인의 핵심 기여는 무엇인가요?",
+    "그 결과물, 사실 AI가 다 만든 거 아닌가요?",
+    "AI 없이 똑같은 일을 할 수 있나요?",
+    "AI가 틀린 답을 줬을 때, 그걸 어떻게 알아차렸나요?",
+    "요즘 다들 AI 쓰는데, 지원자만의 차별점은 뭐죠?"
+  ];
+  var LABELS=["기여도 확인","결과물 진위","AI 의존도","검증 능력","차별성"];
+  var pick=document.getElementById('qPick');
+  QUESTIONS.forEach(function(q,i){
+    var b=document.createElement('button'); b.textContent=LABELS[i];
+    b.addEventListener('click', function(){
+      pick.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on'); document.getElementById('qText').textContent='"'+QUESTIONS[i]+'"';
+    });
+    pick.appendChild(b);
+  });
+  pick.querySelector('button').classList.add('on');
+
+  function genIv(){
+    var s1=val('s1'), s2=val('s2'), s3=val('s3');
+    var a1=s1?'<span class="seg-s1">'+escapeHtml(s1)+'</span>':ph('① 인정·역할 구분');
+    var a2=s2?'<span class="seg-s2">'+escapeHtml(s2)+'</span>':ph('② 인간 판단 강조');
+    var a3=s3?'<span class="seg-s3">'+escapeHtml(s3)+'</span>':ph('③ 구체적 차별화');
+    document.getElementById('answer').innerHTML=a1+'. '+a2+'. '+a3+'.';
+    var hasAck=/사실|맞|인정|줄여|도움|덕분|빠르게|효율/.test(s1)&&s1.length>4;
+    var hasLimit=/오류|한계|맥락|틀리|할루시네이션|놓치|부정확|검증|재검수|재검토|직접|수정|확인/.test(s2);
+    var hasNum=/[0-9]|[일이삼사오육칠팔구십]|절반|일부|전부|모두/.test(s2);
+    var hasDiff=/재설계|기준|KPI|목표|브랜드|전공|맞춰|다르게|차별|새롭게|개선/.test(s3);
+    var hasResp=/책임|제가|저는|판단|최종|직접/.test(s3)||/책임|최종|판단/.test(s2);
+    var notDef=!(/아니|안 했|안했|전부 제가|모두 제가 다/.test(s1));
+    var allFilled=s1.length>0&&s2.length>0&&s3.length>0;
+    var items=[
+      {ok:hasAck&&notDef,label:"① <b>AI 기여를 솔직히 인정</b>했는가",tip:"방어적으로 부정하면 신뢰를 잃습니다. 먼저 인정하세요."},
+      {ok:hasLimit,label:"② AI의 <b>한계</b>와 <b>내가 검증·수정한 행동</b>이 있는가",tip:"'재검수했다, 오류를 잡았다'처럼 내 판단 행동을 구체적으로."},
+      {ok:hasNum,label:"② 검증을 <b>구체적 정도</b>로 표현했는가",tip:"'결과의 30%를 재검수'처럼 숫자/범위로."},
+      {ok:hasDiff,label:"③ AI와 다른 <b>나만의 기준·재설계</b>가 있는가",tip:"'우리 KPI/전공 지식에 맞춰 재설계'처럼 차별점을."},
+      {ok:hasResp,label:"③ <b>최종 책임</b>이 나에게 있음을 밝혔는가",tip:"'최종 품질의 책임은 제가 졌습니다'로 마무리."},
+      {ok:allFilled,label:"세 단계가 <b>순서대로</b> 모두 채워졌는가",tip:"인정 → 인간 판단 → 차별화. 순서가 설득력을 만듭니다."}
+    ];
+    var out="",score=0;
+    items.forEach(function(it){ if(it.ok)score++;
+      out+='<div class="chk '+(it.ok?'ok':'no')+'"><div class="mark">'+(it.ok?'✓':'✗')+'</div>'
+        +'<div class="txt">'+it.label+(it.ok?'':'<span class="tip">'+it.tip+'</span>')+'</div></div>'; });
+    document.getElementById('checks').innerHTML=out;
+    var msg=score>=6?"면접관을 설득할 답변입니다! 소리 내어 연습해 보세요.":
+            score>=4?"좋아요. 빨간 항목만 보완하면 완성됩니다.":
+                     "아직 약해요. 특히 ②에서 '내가 검증한 행동'을 채워보세요.";
+    document.getElementById('score').innerHTML="자가점검 <b>"+score+" / 6</b><br>"+msg;
+    document.getElementById('ivResult').style.display='block';
+    document.getElementById('ivResult').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  function copyIv(){ copyText(document.getElementById('answer').innerText, document.getElementById('ivCopied'), "답변을 길게 눌러 복사하세요"); }
+  function resetIv(){ ['s1','s2','s3'].forEach(function(id){document.getElementById(id).value="";});
+    document.getElementById('ivResult').style.display='none';
+    document.getElementById('pane2').scrollIntoView({behavior:'smooth', block:'start'}); }
+</script>
+</body>
+</html>
